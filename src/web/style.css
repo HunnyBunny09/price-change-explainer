@@ -1,0 +1,50 @@
+:root{--ink:#1d2433;--muted:#5b6577;--line:#d9dee7;--bg:#f6f7f9;--card:#fff;--accent:#1f5fbf;--up:#b42318;--down:#067647;--warn:#9a6700;--warnbg:#fff8e6}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1rem 1.5rem;background:#fff;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:1.35rem}.sub{margin:.2rem 0 0;color:var(--muted);max-width:60rem}
+main{max-width:72rem;margin:0 auto;padding:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem 1.25rem;margin-bottom:1rem}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+label{font-weight:600}.check{font-weight:400}
+select,input[type=text],input[type=password]{font:inherit;padding:.45rem .6rem;border:1px solid #9aa4b5;border-radius:6px;min-width:16rem;max-width:100%}
+fieldset input[type=text],fieldset input[type=password]{width:100%;margin:.2rem 0 .5rem}
+button{font:inherit;padding:.5rem 1rem;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--accent)}button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid #f5a524;outline-offset:2px}
+.progress{margin:0;color:var(--muted);flex-basis:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.75rem;margin:.5rem 0}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem}.kpi b{display:block;font-size:1.3rem}
+.kpi span{color:var(--muted);font-size:.85rem}
+.up{color:var(--up)}.down{color:var(--down)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:.4rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:999px;font-size:.8rem;border:1px solid var(--line);white-space:nowrap}
+.b-explained{background:#e7f6ec;border-color:#a6d8b8}.b-partly_explained{background:#fff4d6;border-color:#f0d38a}
+.b-contradictory{background:#fde8e7;border-color:#f3b3ae}.b-no_reason_recorded{background:#fde8e7;border-color:#f3b3ae;font-weight:700}
+.b-fx_only{background:#e8effc;border-color:#b2c7ee}
+.item{border-top:1px solid var(--line);padding:.75rem 0}.item h4{margin:0 0 .25rem}
+.quote{margin:.35rem 0 .35rem .25rem;padding-left:.75rem;border-left:3px solid var(--line)}
+.quote q{font-style:italic}.src{display:block;color:var(--muted);font-size:.8rem;word-break:break-all}
+.warn{background:var(--warnbg);border:1px solid #f0d38a;border-radius:6px;padding:.4rem .6rem;margin:.35rem 0;color:#5c3d00}
+.noreason{color:var(--up);font-weight:600}
+.banner{background:var(--warnbg);border:1px solid #f0d38a;border-radius:8px;padding:.6rem .8rem}
+.meta{color:var(--muted);font-size:.8rem}
+dialog{border:none;border-radius:12px;max-width:40rem;width:calc(100% - 2rem);padding:1.25rem;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(20,25,35,.45)}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 1rem;padding:.75rem 1rem}legend{font-weight:700}
+.hint{color:var(--muted);font-size:.85rem;margin:.2rem 0}.msg{min-height:1.4em;margin:.4rem 0 0}.msg.ok{color:var(--down)}.msg.bad{color:var(--up)}
+.row{display:flex;gap:.5rem;flex-wrap:wrap}.row.end{justify-content:flex-end}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+details{margin:.3rem 0 .6rem}
+@media (max-width:600px){.top{flex-direction:column}select{min-width:0;width:100%}}
+
+td:first-child{min-width:15rem}
+.badge{white-space:normal}
+table{min-width:44rem}
+
+details.suppliers{margin:.4rem 0 .6rem}details.suppliers summary{cursor:pointer;color:var(--accent);font-weight:600}
+ul.moves{margin:0;padding-left:1rem}ul.moves li{font-size:.85rem}
+.evhead{font-weight:600;margin:.6rem 0 .2rem}
+details.evidence{margin:.5rem 0}details.evidence summary{cursor:pointer;color:var(--accent);font-weight:600}

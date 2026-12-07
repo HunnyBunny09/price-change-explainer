@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price change explainer - Randicor Epic</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Price change explainer</h1>
+    <p class="sub">Why did a product's material cost change since last year? Figures from SAP exports and last year's BOM, reasons from the item price lists.</p>
+  </div>
+  <button id="openSettings" class="ghost" type="button">Settings</button>
+</header>
+
+<main>
+  <section class="ask card" aria-labelledby="askTitle">
+    <h2 id="askTitle" class="visually-hidden">Choose a product</h2>
+    <label for="product">Product</label>
+    <select id="product" disabled><option>Loading…</option></select>
+    <label class="check"><input type="checkbox" id="useAi" checked> Use AI to summarise the reasons</label>
+    <button id="go" type="button" disabled>Explain the change</button>
+    <p id="progress" class="progress" role="status" aria-live="polite"></p>
+  </section>
+
+  <div id="result" hidden></div>
+</main>
+
+<dialog id="setup" aria-labelledby="setupTitle">
+  <form id="setupForm" method="dialog">
+    <h2 id="setupTitle">Set up</h2>
+    <p class="hint">Saved only on this computer, in <code id="settingsPath"></code>. The key is never shown again in full.</p>
+
+    <fieldset>
+      <legend>1. Your AI service key (OpenAI)</legend>
+      <label for="apiKey">API key <span id="maskedKey" class="hint"></span></label>
+      <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-…">
+      <p class="hint">Get a key at <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener noreferrer">platform.openai.com/api-keys</a>. The AI service charges your own account.</p>
+      <details><summary>Advanced</summary>
+        <label for="model">Model</label><input id="model" type="text" value="gpt-6-luna">
+      </details>
+      <button id="testKey" type="button">Test key</button>
+      <p id="keyMsg" class="msg" role="status" aria-live="polite"></p>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. Where are the legacy files?</legend>
+      <label for="exportsDir">Folder with the SAP export files (SAP_EXPORT_*.csv, SE16_*.txt)</label>
+      <input id="exportsDir" type="text" placeholder="C:\…\Capstone1_student\exports">
+      <label for="companyDir">Folder with the company's Excel files (Old Product Bom, price_lists)</label>
+      <input id="companyDir" type="text" placeholder="C:\…\Capstone1_student\company_files">
+      <p class="hint">Tip: in File Explorer, open the folder, click the address bar and copy the path.</p>
+      <div class="row">
+        <button id="checkFolders" type="button">Check folders</button>
+        <button id="useSample" type="button" class="ghost">Use sample data</button>
+      </div>
+      <p id="folderMsg" class="msg" role="status" aria-live="polite"></p>
+    </fieldset>
+
+    <div class="row end">
+      <button id="cancelSetup" type="button" class="ghost">Close</button>
+      <button id="saveSetup" type="button" disabled>Save and start</button>
+    </div>
+  </form>
+</dialog>
+<script src="/static/app.js"></script>
+</body>
+</html>

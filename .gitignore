@@ -1,0 +1,22 @@
+.env
+*.key
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+.nuxt/
+.output/
+.data/
+build/
+dist/
+*.exe
+*.sqlite
+*.db
+backups/
+exports/
+company_files/
+legacy-sap-image.tar
+data/
+# the small sample IS committed (SUBMISSION.md 3.6)
+!sample_data/exports/
+!sample_data/company_files/

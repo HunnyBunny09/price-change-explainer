@@ -1,0 +1,37 @@
+digraph G {
+  rankdir=LR; fontname="Helvetica"; nodesep=0.25; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10, fillcolor="#ffffff"];
+  edge [fontname="Helvetica", fontsize=9, color="#555555"];
+  label=<<b>Price change explainer (Scenario 1): data flow</b><br/><font point-size="9">Grey = legacy system, read only (unchanged).  Blue = new code.  Orange = AI service.  Red notes = protection points.</font>>;
+  labelloc=t;
+
+  subgraph cluster_legacy { label="Legacy system (read only, no database access)"; style="rounded,dashed"; color="#888888"; fontsize=10;
+    sap [label="SAP (SQL Server)\nnot touched", fillcolor="#e9e9e9"];
+    exp [label="exports/ (EXPORT screen)\nSAP_EXPORT_COSTED_BOM.csv\nSAP_EXPORT_BOM.csv\nSAP_EXPORT_PRICE_CONDITIONS.csv\nSE16_LFA1 / MARA / TCURR.txt", fillcolor="#e9e9e9"];
+    xl [label="company_files/\nOld Product Bom/*.xlsx (FY2025)\nprice_lists/*.xlsx (49 items,\n4 layouts, supplier remarks)", fillcolor="#e9e9e9"];
+    sap -> exp [label="exports files"];
+  }
+
+  subgraph cluster_new { label="New: runs on the user's PC (127.0.0.1)"; style="rounded"; color="#1f5fbf"; fontsize=10;
+    parse [label="1  Clean & parse\nsap_parsers.py, oldbom_parser.py,\npricelist_parser.py, suppliers.py\n(type/size checks, formulas = text)", fillcolor="#e8effc"];
+    qual  [label="2  Data-quality flags\nquality.py, loader.py\n(blank, vague, contradicting,\nSAP vs Excel conflict, unknown supplier)", fillcolor="#e8effc"];
+    cmp   [label="3  Compare & re-cost (code only)\ncompare.py\nold BOM vs SAP costed BOM,\nprice / FX / mix effect per item", fillcolor="#e8effc"];
+    evb   [label="4  Evidence pack\nai.build_evidence()\nchanged items + 2026 reasons (R-ids)\nno paths, no history, injection text withheld", fillcolor="#e8effc"];
+    val   [label="6  Validate answer\nai.validate()\nrefs exist, quotes verbatim,\nblank -> 'no reason recorded'\nfallback if AI fails", fillcolor="#e8effc"];
+    out   [label="7  Answer for procurement\nreport.py, app.py + web/\nfigures from code, reasons quoted\nwith file | sheet | row", fillcolor="#e8effc"];
+    log   [label="logs/run_log.jsonl\n(input, output, tokens, time,\nmodel, prompt version; no key)", fillcolor="#f5f5f5"];
+    cfg   [label="settings: .env (developer) or\n%APPDATA%\\PriceChangeExplainer\\settings.json\n(key stays here, browser sees ...abcd)", fillcolor="#f5f5f5"];
+  }
+  llm [label="5  OpenAI API\nmodel from LLM_MODEL\n(gpt-6-luna)\nprompts/explain_v2.md", fillcolor="#fff1e0", color="#d97706"];
+
+  exp -> parse; xl -> parse;
+  parse -> qual -> cmp -> evb;
+  evb -> llm [label="only needed fields\n(JSON as data)"];
+  llm -> val [label="JSON answer\n(strict schema)"];
+  cmp -> out [label="all numbers"];
+  val -> out;
+  llm -> log [style=dashed]; cfg -> llm [style=dashed, label="key (server side only)"];
+
+  note [shape=note, fillcolor="#fde8e7", color="#b42318", fontsize=9,
+        label="Protection points\n- never connects to the SAP database; files are only read\n- supplier text = untrusted data; instruction-like text withheld\n- AI only words; every reason checked against the source\n- key never in code, repo, installer, logs or the browser\n- page: CSP, no framing, 127.0.0.1 only, input limits"];
+}

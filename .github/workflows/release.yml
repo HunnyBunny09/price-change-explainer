@@ -1,0 +1,38 @@
+# Builds the Windows installer on a Windows runner when a tag like v1.0.0 is pushed,
+# and attaches it to the GitHub Release. No secrets are needed or bundled.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  windows-installer:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller==6.11.1
+      - name: Tests (sample data, stand-in model, no AI cost)
+        run: python -m pytest -q
+      - name: Build the program (PyInstaller)
+        run: python -m PyInstaller --noconfirm installer/pce.spec
+      - name: Check that no key or .env is inside
+        shell: bash
+        run: |
+          if grep -rIl -E "sk-[A-Za-z0-9_-]{20,}" dist/PriceChangeExplainer; then echo "Key found!"; exit 1; fi
+          if find dist/PriceChangeExplainer -name ".env" | grep -q .; then echo ".env found!"; exit 1; fi
+      - name: Build the installer (Inno Setup)
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) { choco install innosetup -y --no-progress }
+          $ver = "${{ github.ref_name }}".TrimStart("v")
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DMyAppVersion=$ver" installer\setup.iss
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: dist/PriceChangeExplainer-Setup-*.exe
